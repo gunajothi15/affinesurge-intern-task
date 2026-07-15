@@ -1,0 +1,41 @@
+{
+  "selections": {
+    "b38a5b8f-381a-40a4-8642-49d37a822d21": {
+      "selection_id": "b38a5b8f-381a-40a4-8642-49d37a822d21",
+      "selection_name": "Safety Checks Selection",
+      "generated_at": "2026-07-15T17:11:23.018504+00:00",
+      "source_nodes": [
+        "v1_section_5_occ2"
+      ],
+      "test_cases": [
+        {
+          "id": "TC-01",
+          "title": "Validate 5 Data Management",
+          "scenario": "Ensure the documented behavior for '5 Data Management' is covered by a user-facing test.",
+          "steps": [
+            "Open the section '5 Data Management'.",
+            "Review the provided description and expected behavior.",
+            "Confirm the requirement can be exercised in the product flow."
+          ],
+          "expected_result": "The requirement is clear, testable, and matches the documented behavior.",
+          "source_nodes": [
+            "v1_section_5_occ2"
+          ]
+        }
+      ],
+      "freshness": {
+        "status": "Stale",
+        "message": "STALE: Requirements changed since generation.",
+        "changed_nodes": [
+          {
+            "node_id": "v1_section_5_occ2",
+            "logical_id": "section_5",
+            "heading": "5 Hypertensive Crisis: systolic > 180 or diastolic > 120 \u2014 device",
+            "pinned_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "current_hash": "c792658cc7b8cdf6f2662fca2697d8c85fa122bad5bfe3291ea328cb7e58ddc5"
+          }
+        ]
+      }
+    }
+  }
+}
