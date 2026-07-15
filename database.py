@@ -1,5 +1,5 @@
 import hashlib
-from sqlalchemy import create_engine, Column, String, Integer, Text, ForeignKey
+from sqlalchemy import create_engine, Column, String, Integer, Text, ForeignKey, inspect, text
 from sqlalchemy.orm import declarative_base, sessionmaker
 
 # 1. Setup the SQLite database file
@@ -28,7 +28,19 @@ class Selection(Base):
     id = Column(String, primary_key=True)
     name = Column(String, nullable=False)
     version = Column(String, nullable=False)      # Which version this selection belongs to
+    node_ids = Column(Text, nullable=False, default="[]")
+    pinned_text = Column(Text, nullable=False, default="{}")
 
 # 4. Helper function to initialize the database tables
 def init_db():
     Base.metadata.create_all(bind=engine)
+
+    inspector = inspect(engine)
+    if "selections" in inspector.get_table_names():
+        existing_columns = {column["name"] for column in inspector.get_columns("selections")}
+        if "node_ids" not in existing_columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE selections ADD COLUMN node_ids TEXT NOT NULL DEFAULT '[]'"))
+        if "pinned_text" not in existing_columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE selections ADD COLUMN pinned_text TEXT NOT NULL DEFAULT '{}'"))
